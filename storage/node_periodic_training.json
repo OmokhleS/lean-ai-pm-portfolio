@@ -1,0 +1,22 @@
+{
+  "id": "periodic_training",
+  "number": 17,
+  "label": "Periodic Training",
+  "state": "unfulfilled",
+  "formula": "Periodic Training \u2014 Batch Processing System",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 1099.9891714687014,
+    "y": 276.74104123188806
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

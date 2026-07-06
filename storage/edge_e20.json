@@ -1,0 +1,13 @@
+{
+  "id": "e20",
+  "number": 20,
+  "source_id": "data",
+  "target_id": "larger_datasets",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

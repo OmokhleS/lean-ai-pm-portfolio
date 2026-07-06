@@ -1,0 +1,22 @@
+{
+  "id": "stake_holders",
+  "number": 24,
+  "label": "Experts Input",
+  "state": "unfulfilled",
+  "formula": "Experts Input: ex. engineers, marketeers, potential users, data scientists, operation managers, staff members / tips: follow SCAMPER framework, use open-end questions / translates to: algorithms, bottlenecks (ex. manual data extraction), user interface / filter ideas based on: technical feasibility, resources, time constraints, relevance, impact, MosCow framework / Cost Estimation",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -728.5403624428288,
+    "y": 491.68979193672396
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

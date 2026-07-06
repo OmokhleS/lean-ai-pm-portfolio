@@ -1,0 +1,14 @@
+{
+  "id": "e66",
+  "number": 66,
+  "source_id": "direct_feedback",
+  "target_id": "analyze_feedback",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false,
+  "directed": true
+}

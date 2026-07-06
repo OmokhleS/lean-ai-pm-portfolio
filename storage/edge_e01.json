@@ -1,0 +1,14 @@
+{
+  "id": "e01",
+  "number": 1,
+  "source_id": "problem_statement",
+  "target_id": "why",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false,
+  "directed": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "build_vs_buy",
+  "number": 34,
+  "label": "Build VS Buy",
+  "state": "unfulfilled",
+  "formula": "Build VS Buy \u2014 Build from scratch / Use pre-trained models / Cost Computing",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -1163.661068978763,
+    "y": 1772.221163982379
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

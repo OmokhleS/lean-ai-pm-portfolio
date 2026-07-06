@@ -1,0 +1,22 @@
+{
+  "id": "brainstorming",
+  "number": 27,
+  "label": "Brainstorming",
+  "state": "unfulfilled",
+  "formula": "Brain Storming \u2014 refine the concept, time estimation",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -457.2115443314049,
+    "y": 577.1358838281669
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

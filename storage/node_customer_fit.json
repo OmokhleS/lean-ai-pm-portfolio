@@ -1,0 +1,22 @@
+{
+  "id": "customer_fit",
+  "number": 30,
+  "label": "Customer Fit",
+  "state": "unfulfilled",
+  "formula": "Customer Fit \u2014 concerns, requirements",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -160,
+    "y": 630
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

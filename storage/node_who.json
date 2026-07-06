@@ -1,0 +1,22 @@
+{
+  "id": "who",
+  "number": 3,
+  "label": "Who",
+  "state": "unfulfilled",
+  "formula": "Who \u2014 target audience",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -345.0629809869095,
+    "y": 10.314382583847838
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "e61",
+  "number": 61,
+  "source_id": "why",
+  "target_id": "domain_data",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false,
+  "directed": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "e18",
+  "number": 18,
+  "source_id": "domain_data",
+  "target_id": "data",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "domain_data",
+  "number": 12,
+  "label": "Domain Data",
+  "state": "unfulfilled",
+  "formula": "Domain Data (External data)",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 160,
+    "y": 270
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

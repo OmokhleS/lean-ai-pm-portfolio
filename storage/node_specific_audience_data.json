@@ -1,0 +1,22 @@
+{
+  "id": "specific_audience_data",
+  "number": 13,
+  "label": "Specific Audience Data",
+  "state": "unfulfilled",
+  "formula": "Specific Audience Data",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -2.429502285070337,
+    "y": 357.78035152849685
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}
