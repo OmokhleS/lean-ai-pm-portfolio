@@ -62,6 +62,17 @@ DEFAULT_STAKEHOLDER = {
 VALID_NODE_STATES = {"validated", "unfulfilled", "empty_skipped"}
 
 
+def _safe_storage_path(prefix: str, item_id: str) -> str:
+    item_id = str(item_id).strip()
+    if not item_id or item_id in {".", ".."} or "/" in item_id or "\\" in item_id:
+        raise ValueError(f"invalid {prefix}_id")
+    path = os.path.abspath(os.path.join(STORAGE_DIR, f"{prefix}_{item_id}.json"))
+    storage_root = os.path.abspath(STORAGE_DIR)
+    if os.path.commonpath([storage_root, path]) != storage_root:
+        raise ValueError(f"invalid {prefix}_id")
+    return path
+
+
 def _validate_node_schema(data: dict) -> dict:
     """Return a node dict guaranteed to have all required fields."""
     result = dict(DEFAULT_NODE)
@@ -109,7 +120,7 @@ def _validate_edge_schema(data: dict) -> dict:
 class NodeFileHandler:
     @staticmethod
     def path(node_id: str) -> str:
-        return os.path.join(STORAGE_DIR, f"node_{node_id}.json")
+        return _safe_storage_path("node", node_id)
 
     @staticmethod
     def read(node_id: str) -> dict:
@@ -141,6 +152,12 @@ class NodeFileHandler:
         return os.path.exists(NodeFileHandler.path(node_id))
 
     @staticmethod
+    def delete(node_id: str) -> None:
+        path = NodeFileHandler.path(node_id)
+        if os.path.exists(path):
+            os.remove(path)
+
+    @staticmethod
     def all_ids() -> list:
         """Return all node IDs found in storage/."""
         ids = []
@@ -157,7 +174,7 @@ class NodeFileHandler:
 class EdgeFileHandler:
     @staticmethod
     def path(edge_id: str) -> str:
-        return os.path.join(STORAGE_DIR, f"edge_{edge_id}.json")
+        return _safe_storage_path("edge", edge_id)
 
     @staticmethod
     def read(edge_id: str) -> dict:
@@ -188,6 +205,12 @@ class EdgeFileHandler:
         return os.path.exists(EdgeFileHandler.path(edge_id))
 
     @staticmethod
+    def delete(edge_id: str) -> None:
+        path = EdgeFileHandler.path(edge_id)
+        if os.path.exists(path):
+            os.remove(path)
+
+    @staticmethod
     def all_ids() -> list:
         """Return all edge IDs found in storage/."""
         ids = []
@@ -204,7 +227,7 @@ class EdgeFileHandler:
 class StakeholderFileHandler:
     @staticmethod
     def path(stakeholder_id: str) -> str:
-        return os.path.join(STORAGE_DIR, f"stakeholder_{stakeholder_id}.json")
+        return _safe_storage_path("stakeholder", stakeholder_id)
 
     @staticmethod
     def read(stakeholder_id: str) -> dict:

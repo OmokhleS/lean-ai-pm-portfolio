@@ -24,6 +24,20 @@ HISTORY_LOG_PATH = os.path.join(STORAGE_DIR, "history_log.json")
 REFERENCE_DOCS_DIR = os.path.join(STORAGE_DIR, "reference_docs")
 
 
+def _resolve_reference_doc_path(doc_path: str) -> str:
+    candidate = str(doc_path).strip()
+    if not candidate:
+        raise ValueError("doc_path is required")
+    if os.path.isabs(candidate):
+        resolved = os.path.abspath(candidate)
+    else:
+        resolved = os.path.abspath(os.path.join(REFERENCE_DOCS_DIR, candidate))
+    reference_root = os.path.abspath(REFERENCE_DOCS_DIR)
+    if os.path.commonpath([reference_root, resolved]) != reference_root:
+        raise ValueError("invalid doc_path")
+    return resolved
+
+
 # ---------------------------------------------------------------------------
 # History log — append-only atomic disk record
 # ---------------------------------------------------------------------------
@@ -386,9 +400,7 @@ class LocalKnowledgeManager:
 
         Returns the new node state ('validated' or 'unfulfilled').
         """
-        # Resolve doc_path relative to reference_docs/ if not absolute
-        if not os.path.isabs(doc_path):
-            doc_path = os.path.join(REFERENCE_DOCS_DIR, doc_path)
+        doc_path = _resolve_reference_doc_path(doc_path)
 
         try:
             node = NodeFileHandler.read(node_id)
