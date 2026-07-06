@@ -9,6 +9,7 @@ All exception recovery is strictly inline (try/except inside queue scope).
 
 import json
 import os
+import re
 from datetime import datetime, timezone
 
 from models import (
@@ -22,6 +23,22 @@ from models import (
 
 HISTORY_LOG_PATH = os.path.join(STORAGE_DIR, "history_log.json")
 REFERENCE_DOCS_DIR = os.path.join(STORAGE_DIR, "reference_docs")
+SAFE_REFERENCE_DOC_RE = re.compile(r"^[A-Za-z0-9_.\- ]+$")
+SAFE_REFERENCE_DOCS_DIR = os.path.realpath(REFERENCE_DOCS_DIR)
+
+
+def _safe_reference_doc_name(doc_path: str) -> str:
+    candidate = str(doc_path).strip()
+    if not candidate:
+        raise ValueError("doc_path is required")
+    if (
+        candidate in {".", ".."}
+        or "/" in candidate
+        or "\\" in candidate
+        or not SAFE_REFERENCE_DOC_RE.fullmatch(candidate)
+    ):
+        raise ValueError("invalid doc_path")
+    return os.path.basename(candidate)
 
 
 # ---------------------------------------------------------------------------
@@ -386,9 +403,7 @@ class LocalKnowledgeManager:
 
         Returns the new node state ('validated' or 'unfulfilled').
         """
-        # Resolve doc_path relative to reference_docs/ if not absolute
-        if not os.path.isabs(doc_path):
-            doc_path = os.path.join(REFERENCE_DOCS_DIR, doc_path)
+        doc_name = _safe_reference_doc_name(doc_path)
 
         try:
             node = NodeFileHandler.read(node_id)
@@ -396,6 +411,9 @@ class LocalKnowledgeManager:
             node = _create_fallback_node(node_id)
 
         try:
+            doc_path = os.path.realpath(os.path.join(REFERENCE_DOCS_DIR, doc_name))
+            if not doc_path.startswith(f"{SAFE_REFERENCE_DOCS_DIR}{os.sep}"):
+                raise ValueError("invalid doc_path")
             with open(doc_path, "r") as f:
                 doc_content = f.read().lower()
         except (FileNotFoundError, OSError):

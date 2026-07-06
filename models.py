@@ -7,8 +7,11 @@ All state persists in storage/ as isolated node_[ID].json, edge_[ID].json,
 and stakeholder_[ID].json files.
 """
 
+import ast
 import json
+import operator
 import os
+import re
 import uuid
 from typing import Optional
 
@@ -60,6 +63,42 @@ DEFAULT_STAKEHOLDER = {
 }
 
 VALID_NODE_STATES = {"validated", "unfulfilled", "empty_skipped"}
+SAFE_STORAGE_ID_RE = re.compile(r"^[A-Za-z0-9_.:? \-→]+$")
+SAFE_STORAGE_DIR = os.path.realpath(STORAGE_DIR)
+SAFE_BINARY_OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Pow: operator.pow,
+    ast.Mod: operator.mod,
+}
+SAFE_UNARY_OPERATORS = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+
+
+def _safe_storage_id(prefix: str, item_id: str) -> str:
+    item_id = str(item_id).strip()
+    if (
+        not item_id
+        or item_id in {".", ".."}
+        or "/" in item_id
+        or "\\" in item_id
+        or not SAFE_STORAGE_ID_RE.fullmatch(item_id)
+    ):
+        raise ValueError(f"invalid {prefix}_id")
+    return item_id
+
+
+def _storage_file_path(prefix: str, item_id: str) -> str:
+    safe_id = _safe_storage_id(prefix, item_id)
+    filename = os.path.basename(f"{prefix}_{safe_id}.json")
+    path = os.path.realpath(os.path.join(STORAGE_DIR, filename))
+    if not path.startswith(f"{SAFE_STORAGE_DIR}{os.sep}"):
+        raise ValueError(f"invalid {prefix}_id")
+    return path
 
 
 def _validate_node_schema(data: dict) -> dict:
@@ -109,11 +148,11 @@ def _validate_edge_schema(data: dict) -> dict:
 class NodeFileHandler:
     @staticmethod
     def path(node_id: str) -> str:
-        return os.path.join(STORAGE_DIR, f"node_{node_id}.json")
+        return _storage_file_path("node", node_id)
 
     @staticmethod
     def read(node_id: str) -> dict:
-        path = NodeFileHandler.path(node_id)
+        path = _storage_file_path("node", node_id)
         with open(path, "r") as f:
             raw = json.load(f)
         return _validate_node_schema(raw)
@@ -122,7 +161,7 @@ class NodeFileHandler:
     def write(node_id: str, data: dict) -> bool:
         """Write node to disk. Returns True if write occurred, False if skipped (identical)."""
         data = _validate_node_schema(data)
-        path = NodeFileHandler.path(node_id)
+        path = _storage_file_path("node", node_id)
         # Redundant-write elimination
         if os.path.exists(path):
             try:
@@ -138,7 +177,13 @@ class NodeFileHandler:
 
     @staticmethod
     def exists(node_id: str) -> bool:
-        return os.path.exists(NodeFileHandler.path(node_id))
+        return os.path.exists(_storage_file_path("node", node_id))
+
+    @staticmethod
+    def delete(node_id: str) -> None:
+        path = _storage_file_path("node", node_id)
+        if os.path.exists(path):
+            os.remove(path)
 
     @staticmethod
     def all_ids() -> list:
@@ -157,11 +202,11 @@ class NodeFileHandler:
 class EdgeFileHandler:
     @staticmethod
     def path(edge_id: str) -> str:
-        return os.path.join(STORAGE_DIR, f"edge_{edge_id}.json")
+        return _storage_file_path("edge", edge_id)
 
     @staticmethod
     def read(edge_id: str) -> dict:
-        path = EdgeFileHandler.path(edge_id)
+        path = _storage_file_path("edge", edge_id)
         with open(path, "r") as f:
             raw = json.load(f)
         return _validate_edge_schema(raw)
@@ -170,7 +215,7 @@ class EdgeFileHandler:
     def write(edge_id: str, data: dict) -> bool:
         """Write edge to disk. Returns True if write occurred, False if skipped."""
         data = _validate_edge_schema(data)
-        path = EdgeFileHandler.path(edge_id)
+        path = _storage_file_path("edge", edge_id)
         if os.path.exists(path):
             try:
                 with open(path, "r") as f:
@@ -185,7 +230,13 @@ class EdgeFileHandler:
 
     @staticmethod
     def exists(edge_id: str) -> bool:
-        return os.path.exists(EdgeFileHandler.path(edge_id))
+        return os.path.exists(_storage_file_path("edge", edge_id))
+
+    @staticmethod
+    def delete(edge_id: str) -> None:
+        path = _storage_file_path("edge", edge_id)
+        if os.path.exists(path):
+            os.remove(path)
 
     @staticmethod
     def all_ids() -> list:
@@ -204,11 +255,11 @@ class EdgeFileHandler:
 class StakeholderFileHandler:
     @staticmethod
     def path(stakeholder_id: str) -> str:
-        return os.path.join(STORAGE_DIR, f"stakeholder_{stakeholder_id}.json")
+        return _storage_file_path("stakeholder", stakeholder_id)
 
     @staticmethod
     def read(stakeholder_id: str) -> dict:
-        path = StakeholderFileHandler.path(stakeholder_id)
+        path = _storage_file_path("stakeholder", stakeholder_id)
         with open(path, "r") as f:
             raw = json.load(f)
         result = dict(DEFAULT_STAKEHOLDER)
@@ -221,7 +272,7 @@ class StakeholderFileHandler:
     def write(stakeholder_id: str, data: dict) -> bool:
         result = dict(DEFAULT_STAKEHOLDER)
         result.update({k: v for k, v in data.items() if k in DEFAULT_STAKEHOLDER})
-        path = StakeholderFileHandler.path(stakeholder_id)
+        path = _storage_file_path("stakeholder", stakeholder_id)
         if os.path.exists(path):
             try:
                 with open(path, "r") as f:
@@ -300,10 +351,26 @@ def _apply_formula(formula: str, current_value, multiplier: float = 1.0):
         return current_value
     try:
         local = {"value": float(current_value) if current_value is not None else 0.0}
-        result = eval(formula, {"__builtins__": {}}, local)  # noqa: S307
+        expression = ast.parse(formula, mode="eval")
+        result = _evaluate_formula_ast(expression.body, local)
         return float(result) * multiplier
     except Exception:
         return current_value
+
+
+def _evaluate_formula_ast(node: ast.AST, local: dict):
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return node.value
+    if isinstance(node, ast.Name) and node.id == "value":
+        return local["value"]
+    if isinstance(node, ast.BinOp) and type(node.op) in SAFE_BINARY_OPERATORS:
+        left = _evaluate_formula_ast(node.left, local)
+        right = _evaluate_formula_ast(node.right, local)
+        return SAFE_BINARY_OPERATORS[type(node.op)](left, right)
+    if isinstance(node, ast.UnaryOp) and type(node.op) in SAFE_UNARY_OPERATORS:
+        operand = _evaluate_formula_ast(node.operand, local)
+        return SAFE_UNARY_OPERATORS[type(node.op)](operand)
+    raise ValueError("unsupported formula")
 
 
 def execute_node(node_file_path: str) -> dict:

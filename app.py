@@ -21,6 +21,11 @@ from models import (
 
 app = Flask(__name__)
 
+
+@app.errorhandler(ValueError)
+def handle_value_error(error):
+    return jsonify({"error": str(error)}), 400
+
 # ---------------------------------------------------------------------------
 # Embedded HTML + Vanilla JS Canvas
 # ---------------------------------------------------------------------------
@@ -771,17 +776,13 @@ def api_update_node(node_id):
 
 @app.route("/api/node/<path:node_id>", methods=["DELETE"])
 def api_delete_node(node_id):
-    p = NodeFileHandler.path(node_id)
-    if os.path.exists(p):
-        os.remove(p)
+    NodeFileHandler.delete(node_id)
     return jsonify({"status": "ok"})
 
 
 @app.route("/api/edge/<path:edge_id>", methods=["DELETE"])
 def api_delete_edge(edge_id):
-    p = EdgeFileHandler.path(edge_id)
-    if os.path.exists(p):
-        os.remove(p)
+    EdgeFileHandler.delete(edge_id)
     _cleanup_orphan_junctions()
     return jsonify({"status": "ok"})
 
@@ -800,7 +801,7 @@ def _cleanup_orphan_junctions():
         try:
             node = NodeFileHandler.read(nid)
             if node.get("node_type") == "junction" and nid not in connected:
-                os.remove(NodeFileHandler.path(nid))
+                NodeFileHandler.delete(nid)
         except Exception:
             continue
 
@@ -838,9 +839,7 @@ def api_add_junction(edge_id):
                "state": "empty_skipped", "coordinates": {"x": mx, "y": my},
                "node_type": "junction"})
     NodeFileHandler.write(jct_id, _validate_node_schema(jn))
-    p = EdgeFileHandler.path(edge_id)
-    if os.path.exists(p):
-        os.remove(p)
+    EdgeFileHandler.delete(edge_id)
     from models import DEFAULT_EDGE, _validate_edge_schema
     for suffix, s, t in [("_a", src_id, jct_id), ("_b", jct_id, tgt_id)]:
         e = dict(DEFAULT_EDGE)
@@ -858,4 +857,4 @@ def api_add_junction(edge_id):
 if __name__ == "__main__":
     os.makedirs(STORAGE_DIR, exist_ok=True)
     os.makedirs(os.path.join(STORAGE_DIR, "reference_docs"), exist_ok=True)
-    app.run(debug=True, port=5000)
+    app.run(port=5000)
