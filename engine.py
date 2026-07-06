@@ -24,6 +24,7 @@ from models import (
 HISTORY_LOG_PATH = os.path.join(STORAGE_DIR, "history_log.json")
 REFERENCE_DOCS_DIR = os.path.join(STORAGE_DIR, "reference_docs")
 SAFE_REFERENCE_DOC_RE = re.compile(r"^[A-Za-z0-9_.\- ]+$")
+SAFE_REFERENCE_DOCS_DIR = os.path.realpath(REFERENCE_DOCS_DIR)
 
 
 def _safe_reference_doc_name(doc_path: str) -> str:
@@ -37,7 +38,7 @@ def _safe_reference_doc_name(doc_path: str) -> str:
         or not SAFE_REFERENCE_DOC_RE.fullmatch(candidate)
     ):
         raise ValueError("invalid doc_path")
-    return candidate
+    return os.path.basename(candidate)
 
 
 # ---------------------------------------------------------------------------
@@ -410,7 +411,10 @@ class LocalKnowledgeManager:
             node = _create_fallback_node(node_id)
 
         try:
-            with open(os.path.join(REFERENCE_DOCS_DIR, doc_name), "r") as f:
+            doc_path = os.path.realpath(os.path.join(REFERENCE_DOCS_DIR, doc_name))
+            if not doc_path.startswith(f"{SAFE_REFERENCE_DOCS_DIR}{os.sep}"):
+                raise ValueError("invalid doc_path")
+            with open(doc_path, "r") as f:
                 doc_content = f.read().lower()
         except (FileNotFoundError, OSError):
             return node["state"]  # Cannot read doc — leave state unchanged
