@@ -1,0 +1,13 @@
+{
+  "id": "e43",
+  "number": 43,
+  "source_id": "persevere",
+  "target_id": "update_parameters",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "funding_strategy",
+  "number": 5,
+  "label": "Funding Strategy",
+  "state": "unfulfilled",
+  "formula": "Funding Strategy \u2014 VC, Corporate Partnerships, Bootstrapping, Government Grants, Crowdfunding, Startup credit, angel investors / needed: prepare relatedness and fund allocation pitch",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 288.17414036426095,
+    "y": -191.78825041307468
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

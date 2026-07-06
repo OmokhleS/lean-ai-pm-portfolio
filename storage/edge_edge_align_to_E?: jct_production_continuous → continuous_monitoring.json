@@ -1,0 +1,14 @@
+{
+  "id": "edge_align_to_E?: jct_production_continuous \u2192 continuous_monitoring",
+  "number": 0,
+  "source_id": "align",
+  "target_id": "E?: jct_production_continuous \u2192 continuous_monitoring",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false,
+  "directed": true
+}

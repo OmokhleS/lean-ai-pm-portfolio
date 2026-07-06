@@ -1,0 +1,22 @@
+{
+  "id": "why",
+  "number": 2,
+  "label": "Why",
+  "state": "unfulfilled",
+  "formula": "Why \u2014 function, clear purpose, scope, focus",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 2.813013431958501,
+    "y": 121.89724871820172
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

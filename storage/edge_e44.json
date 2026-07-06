@@ -1,0 +1,13 @@
+{
+  "id": "e44",
+  "number": 44,
+  "source_id": "update_parameters",
+  "target_id": "deployment",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "align",
+  "number": 4,
+  "label": "Align",
+  "state": "unfulfilled",
+  "formula": "Align \u2014 strategic goals, broader business objectives, decision making",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 295.36641035564264,
+    "y": 56.26026863917003
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

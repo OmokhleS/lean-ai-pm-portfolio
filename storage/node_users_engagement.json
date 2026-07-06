@@ -1,0 +1,22 @@
+{
+  "id": "users_engagement",
+  "number": 46,
+  "label": "Users Engagement",
+  "state": "unfulfilled",
+  "formula": "Users Engagement and Performance Metrics",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 0,
+    "y": 1170
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

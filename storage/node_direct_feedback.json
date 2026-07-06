@@ -1,0 +1,22 @@
+{
+  "id": "direct_feedback",
+  "number": 47,
+  "label": "Direct Feedback",
+  "state": "unfulfilled",
+  "formula": "Direct Feedback \u2014 Survey / Comments",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 312.75100120478174,
+    "y": 935.9508585463121
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

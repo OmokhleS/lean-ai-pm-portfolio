@@ -1,0 +1,22 @@
+{
+  "id": "strategic_market_research",
+  "number": 6,
+  "label": "Strategic Market Research",
+  "state": "unfulfilled",
+  "formula": "Strategic Market Research",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -740.8090822817882,
+    "y": 200.4786382241809
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

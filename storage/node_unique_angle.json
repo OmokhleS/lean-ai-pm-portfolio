@@ -1,0 +1,22 @@
+{
+  "id": "unique_angle",
+  "number": 9,
+  "label": "Unique Angle",
+  "state": "unfulfilled",
+  "formula": "Unique Angle to Differentiate Yourself (Opportunity)",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -187.38178046369055,
+    "y": 344.7824760531906
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

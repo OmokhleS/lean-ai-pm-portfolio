@@ -1,0 +1,22 @@
+{
+  "id": "deployment",
+  "number": 42,
+  "label": "Deployment",
+  "state": "unfulfilled",
+  "formula": "Deployment",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 1710.7488441015096,
+    "y": 834.8616297944346
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}
