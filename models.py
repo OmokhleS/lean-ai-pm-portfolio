@@ -129,7 +129,8 @@ class NodeFileHandler:
 
     @staticmethod
     def read(node_id: str) -> dict:
-        path = NodeFileHandler.path(node_id)
+        node_id = _safe_storage_id("node", node_id)
+        path = os.path.join(STORAGE_DIR, f"node_{node_id}.json")
         with open(path, "r") as f:
             raw = json.load(f)
         return _validate_node_schema(raw)
@@ -137,8 +138,9 @@ class NodeFileHandler:
     @staticmethod
     def write(node_id: str, data: dict) -> bool:
         """Write node to disk. Returns True if write occurred, False if skipped (identical)."""
+        node_id = _safe_storage_id("node", node_id)
         data = _validate_node_schema(data)
-        path = NodeFileHandler.path(node_id)
+        path = os.path.join(STORAGE_DIR, f"node_{node_id}.json")
         # Redundant-write elimination
         if os.path.exists(path):
             try:
@@ -154,11 +156,13 @@ class NodeFileHandler:
 
     @staticmethod
     def exists(node_id: str) -> bool:
-        return os.path.exists(NodeFileHandler.path(node_id))
+        node_id = _safe_storage_id("node", node_id)
+        return os.path.exists(os.path.join(STORAGE_DIR, f"node_{node_id}.json"))
 
     @staticmethod
     def delete(node_id: str) -> None:
-        path = NodeFileHandler.path(node_id)
+        node_id = _safe_storage_id("node", node_id)
+        path = os.path.join(STORAGE_DIR, f"node_{node_id}.json")
         if os.path.exists(path):
             os.remove(path)
 
@@ -184,7 +188,8 @@ class EdgeFileHandler:
 
     @staticmethod
     def read(edge_id: str) -> dict:
-        path = EdgeFileHandler.path(edge_id)
+        edge_id = _safe_storage_id("edge", edge_id)
+        path = os.path.join(STORAGE_DIR, f"edge_{edge_id}.json")
         with open(path, "r") as f:
             raw = json.load(f)
         return _validate_edge_schema(raw)
@@ -192,8 +197,9 @@ class EdgeFileHandler:
     @staticmethod
     def write(edge_id: str, data: dict) -> bool:
         """Write edge to disk. Returns True if write occurred, False if skipped."""
+        edge_id = _safe_storage_id("edge", edge_id)
         data = _validate_edge_schema(data)
-        path = EdgeFileHandler.path(edge_id)
+        path = os.path.join(STORAGE_DIR, f"edge_{edge_id}.json")
         if os.path.exists(path):
             try:
                 with open(path, "r") as f:
@@ -208,11 +214,13 @@ class EdgeFileHandler:
 
     @staticmethod
     def exists(edge_id: str) -> bool:
-        return os.path.exists(EdgeFileHandler.path(edge_id))
+        edge_id = _safe_storage_id("edge", edge_id)
+        return os.path.exists(os.path.join(STORAGE_DIR, f"edge_{edge_id}.json"))
 
     @staticmethod
     def delete(edge_id: str) -> None:
-        path = EdgeFileHandler.path(edge_id)
+        edge_id = _safe_storage_id("edge", edge_id)
+        path = os.path.join(STORAGE_DIR, f"edge_{edge_id}.json")
         if os.path.exists(path):
             os.remove(path)
 
@@ -238,7 +246,8 @@ class StakeholderFileHandler:
 
     @staticmethod
     def read(stakeholder_id: str) -> dict:
-        path = StakeholderFileHandler.path(stakeholder_id)
+        stakeholder_id = _safe_storage_id("stakeholder", stakeholder_id)
+        path = os.path.join(STORAGE_DIR, f"stakeholder_{stakeholder_id}.json")
         with open(path, "r") as f:
             raw = json.load(f)
         result = dict(DEFAULT_STAKEHOLDER)
@@ -249,9 +258,10 @@ class StakeholderFileHandler:
 
     @staticmethod
     def write(stakeholder_id: str, data: dict) -> bool:
+        stakeholder_id = _safe_storage_id("stakeholder", stakeholder_id)
         result = dict(DEFAULT_STAKEHOLDER)
         result.update({k: v for k, v in data.items() if k in DEFAULT_STAKEHOLDER})
-        path = StakeholderFileHandler.path(stakeholder_id)
+        path = os.path.join(STORAGE_DIR, f"stakeholder_{stakeholder_id}.json")
         if os.path.exists(path):
             try:
                 with open(path, "r") as f:

@@ -857,4 +857,4 @@ def api_add_junction(edge_id):
 if __name__ == "__main__":
     os.makedirs(STORAGE_DIR, exist_ok=True)
     os.makedirs(os.path.join(STORAGE_DIR, "reference_docs"), exist_ok=True)
-    app.run(debug=os.environ.get("FLASK_DEBUG", "").lower() in {"1", "true", "yes"}, port=5000)
+    app.run(port=5000)
