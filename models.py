@@ -9,6 +9,7 @@ and stakeholder_[ID].json files.
 
 import json
 import os
+import re
 import uuid
 from typing import Optional
 
@@ -60,17 +61,20 @@ DEFAULT_STAKEHOLDER = {
 }
 
 VALID_NODE_STATES = {"validated", "unfulfilled", "empty_skipped"}
+SAFE_STORAGE_ID_RE = re.compile(r"^[A-Za-z0-9_.:? \-→]+$")
 
 
-def _safe_storage_path(prefix: str, item_id: str) -> str:
+def _safe_storage_id(prefix: str, item_id: str) -> str:
     item_id = str(item_id).strip()
-    if not item_id or item_id in {".", ".."} or "/" in item_id or "\\" in item_id:
+    if (
+        not item_id
+        or item_id in {".", ".."}
+        or "/" in item_id
+        or "\\" in item_id
+        or not SAFE_STORAGE_ID_RE.fullmatch(item_id)
+    ):
         raise ValueError(f"invalid {prefix}_id")
-    path = os.path.abspath(os.path.join(STORAGE_DIR, f"{prefix}_{item_id}.json"))
-    storage_root = os.path.abspath(STORAGE_DIR)
-    if os.path.commonpath([storage_root, path]) != storage_root:
-        raise ValueError(f"invalid {prefix}_id")
-    return path
+    return item_id
 
 
 def _validate_node_schema(data: dict) -> dict:
@@ -120,7 +124,8 @@ def _validate_edge_schema(data: dict) -> dict:
 class NodeFileHandler:
     @staticmethod
     def path(node_id: str) -> str:
-        return _safe_storage_path("node", node_id)
+        node_id = _safe_storage_id("node", node_id)
+        return os.path.join(STORAGE_DIR, f"node_{node_id}.json")
 
     @staticmethod
     def read(node_id: str) -> dict:
@@ -174,7 +179,8 @@ class NodeFileHandler:
 class EdgeFileHandler:
     @staticmethod
     def path(edge_id: str) -> str:
-        return _safe_storage_path("edge", edge_id)
+        edge_id = _safe_storage_id("edge", edge_id)
+        return os.path.join(STORAGE_DIR, f"edge_{edge_id}.json")
 
     @staticmethod
     def read(edge_id: str) -> dict:
@@ -227,7 +233,8 @@ class EdgeFileHandler:
 class StakeholderFileHandler:
     @staticmethod
     def path(stakeholder_id: str) -> str:
-        return _safe_storage_path("stakeholder", stakeholder_id)
+        stakeholder_id = _safe_storage_id("stakeholder", stakeholder_id)
+        return os.path.join(STORAGE_DIR, f"stakeholder_{stakeholder_id}.json")
 
     @staticmethod
     def read(stakeholder_id: str) -> dict:
