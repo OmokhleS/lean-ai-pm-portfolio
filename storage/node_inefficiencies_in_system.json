@@ -1,0 +1,22 @@
+{
+  "id": "inefficiencies_in_system",
+  "number": 8,
+  "label": "Inefficiencies in System",
+  "state": "unfulfilled",
+  "formula": "Inefficiencies in a System \u2014 must have (margine test) [yes] / nice to have [no]",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -691.0640063500907,
+    "y": 352.27774727173824
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

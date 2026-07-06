@@ -1,0 +1,13 @@
+{
+  "id": "e25",
+  "number": 25,
+  "source_id": "stake_holders",
+  "target_id": "diversity",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

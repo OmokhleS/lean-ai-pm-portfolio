@@ -1,0 +1,22 @@
+{
+  "id": "analyze_feedback",
+  "number": 49,
+  "label": "Analyze Feedback",
+  "state": "unfulfilled",
+  "formula": "Analyze Feedback and Data \u2014 suggesting refinement for next iteration based on thresholds / produce actionable insights constrained by relevance, feasibility, impact, MosCow frameworks",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 0,
+    "y": 1350
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

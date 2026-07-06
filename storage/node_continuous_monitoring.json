@@ -1,0 +1,22 @@
+{
+  "id": "continuous_monitoring",
+  "number": 15,
+  "label": "Continuous Monitoring",
+  "state": "unfulfilled",
+  "formula": "Continuous Monitoring \u2014 KPIs: customer satisfaction, cost savings, time efficiencies, benchmarks / actionable insights: relevance, feasibility, impact (MosCow framework)",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 1747.6721360302747,
+    "y": 301.20784644317234
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

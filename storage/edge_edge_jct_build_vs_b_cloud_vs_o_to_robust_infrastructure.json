@@ -1,0 +1,14 @@
+{
+  "id": "edge_jct_build_vs_b_cloud_vs_o_to_robust_infrastructure",
+  "number": 0,
+  "source_id": "jct_build_vs_b_cloud_vs_o",
+  "target_id": "robust_infrastructure",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false,
+  "directed": true
+}

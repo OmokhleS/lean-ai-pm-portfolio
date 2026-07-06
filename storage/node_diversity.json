@@ -1,0 +1,22 @@
+{
+  "id": "diversity",
+  "number": 25,
+  "label": "Diversity",
+  "state": "unfulfilled",
+  "formula": "Diversity \u2014 inputs from diverse stakeholders",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -730.0394166865384,
+    "y": 629.6027823580002
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

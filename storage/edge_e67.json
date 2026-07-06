@@ -1,0 +1,14 @@
+{
+  "id": "e67",
+  "number": 67,
+  "source_id": "users_engagement",
+  "target_id": "analyze_feedback",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false,
+  "directed": true
+}

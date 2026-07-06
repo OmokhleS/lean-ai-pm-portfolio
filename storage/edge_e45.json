@@ -1,0 +1,13 @@
+{
+  "id": "e45",
+  "number": 45,
+  "source_id": "robust_infrastructure",
+  "target_id": "deployment",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

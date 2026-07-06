@@ -1,0 +1,13 @@
+{
+  "id": "e36",
+  "number": 36,
+  "source_id": "production_model_selection",
+  "target_id": "cloud_vs_on_premise",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

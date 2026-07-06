@@ -1,0 +1,13 @@
+{
+  "id": "e31",
+  "number": 31,
+  "source_id": "validation",
+  "target_id": "product_market_fit",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false
+}

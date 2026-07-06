@@ -1,0 +1,22 @@
+{
+  "id": "market_landscape",
+  "number": 7,
+  "label": "Market Landscape",
+  "state": "unfulfilled",
+  "formula": "Market Landscape",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": -534.0388923232847,
+    "y": 182.5342218518721
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

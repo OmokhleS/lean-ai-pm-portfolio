@@ -1,0 +1,22 @@
+{
+  "id": "data_workflow_integration",
+  "number": 14,
+  "label": "Data & Workflow Integration",
+  "state": "unfulfilled",
+  "formula": "Data & Workflow Integration \u2014 Constraints, Partnerships, Vision (In-house data)",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 435.70356375893374,
+    "y": 174.08471960571393
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

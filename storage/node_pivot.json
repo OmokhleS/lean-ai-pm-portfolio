@@ -1,0 +1,22 @@
+{
+  "id": "pivot",
+  "number": 37,
+  "label": "Pivot",
+  "state": "unfulfilled",
+  "formula": "Pivot \u2014 Introduce New Features (ex. for AI scheduling assistant: must have: calendar integration, NLP / good to have, might be later: analytics)",
+  "current_value": null,
+  "thresholds": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "scale": "",
+  "unit": "",
+  "coordinates": {
+    "x": 160,
+    "y": 540
+  },
+  "execution_count": 0,
+  "last_value": null,
+  "node_type": "default"
+}

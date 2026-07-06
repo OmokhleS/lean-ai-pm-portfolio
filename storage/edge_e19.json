@@ -1,0 +1,14 @@
+{
+  "id": "e19",
+  "number": 19,
+  "source_id": "data",
+  "target_id": "data_cleaning",
+  "multiplier": 1.0,
+  "conditions": {
+    "threshold_min": 0.0,
+    "iteration_caps": 10,
+    "input_delta": 0.01
+  },
+  "is_backward": false,
+  "directed": true
+}
